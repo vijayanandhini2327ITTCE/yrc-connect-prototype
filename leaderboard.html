@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volunteer Leaderboard - YRC</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>YRC Connect - Volunteer Leaderboard</h1>
+    <nav>
+      <a href="volunteer-dashboard.html">Dashboard</a>
+      <a href="events.html">Events</a>
+      <a href="leaderboard.html" class="active">Leaderboard</a>
+      <a href="profile.html">My Profile</a>
+      <a href="index.html" onclick="logout()">Logout</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Top Volunteers</h2>
+    <section class="event-list">
+      <table>
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Name</th>
+            <th>Volunteer Hours</th>
+            <th>Badge</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboardList"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    // Key for leaderboard data in localStorage
+    const leaderboardKey = "yrc_leaderboard";
+
+    // Load leaderboard data or initialize sample data
+    function loadLeaderboard() {
+      let data = JSON.parse(localStorage.getItem(leaderboardKey));
+      if (!data) {
+        data = [
+          { name: "Nandhini S", hours: 25, badge: "Gold" },
+          { name: "Rahul Kumar", hours: 18, badge: "Silver" },
+          { name: "Anita R", hours: 12, badge: "Bronze" }
+        ];
+        localStorage.setItem(leaderboardKey, JSON.stringify(data));
+      }
+      return data;
+    }
+
+    // Display leaderboard in the table
+    function displayLeaderboard() {
+      const list = document.getElementById("leaderboardList");
+      if (!list) return;
+
+      const data = loadLeaderboard();
+
+      // Sort by hours descending
+      data.sort((a, b) => b.hours - a.hours);
+
+      list.innerHTML = "";
+      data.forEach((vol, index) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${index + 1}</td>
+          <td>${vol.name}</td>
+          <td>${vol.hours}</td>
+          <td>${vol.badge}</td>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    // Initialize leaderboard when page loads
+    document.addEventListener("DOMContentLoaded", displayLeaderboard);
+
+    // Logout function
+    function logout() {
+      localStorage.removeItem("isLoggedIn");
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>

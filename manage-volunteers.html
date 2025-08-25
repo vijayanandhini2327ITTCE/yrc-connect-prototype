@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Volunteers - YRC</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Youth Red Cross - Manage Volunteers</h1>
+    <nav>
+      <a href="admin-dashboard.html">Dashboard</a>
+      <a href="manage-events.html">Manage Events</a>
+      <a href="manage-volunteers.html" class="active">Manage Volunteers</a>
+      <a href="index.html">Logout</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Volunteer Management</h2>
+    
+    <section class="form-section">
+      <h3>Add New Volunteer</h3>
+      <form id="volunteerForm">
+        <label for="volName">Name:</label>
+        <input type="text" id="volName" name="volName" required>
+
+        <label for="volEmail">Email:</label>
+        <input type="email" id="volEmail" name="volEmail" required>
+
+        <label for="volPhone">Phone:</label>
+        <input type="tel" id="volPhone" name="volPhone" required>
+
+        <button type="submit">Add Volunteer</button>
+      </form>
+    </section>
+
+    <section class="volunteer-list">
+      <h3>Registered Volunteers</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="volunteerTable">
+          <tr>
+            <td>Nandhini S</td>
+            <td>nandhini@example.com</td>
+            <td>9876543210</td>
+            <td><button>Remove</button></td>
+          </tr>
+          <tr>
+            <td>Rahul Kumar</td>
+            <td>rahul@example.com</td>
+            <td>9123456780</td>
+            <td><button>Remove</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

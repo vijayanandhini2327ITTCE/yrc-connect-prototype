@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YRC Connect - Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="login-container">
+    <h1>YRC Connect</h1>
+    <p class="tagline">Youth Red Cross Volunteer Portal</p>
+
+    <form class="login-form">
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="Enter your email" required />
+
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Enter your password" required />
+
+      <button type="submit" onclick="login(event)">Login</button>
+    </form>
+
+    <div class="role-select">
+      <p>Login as:</p>
+      <button onclick="selectRole('volunteer')">Volunteer</button>
+      <button onclick="selectRole('admin')">Admin</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

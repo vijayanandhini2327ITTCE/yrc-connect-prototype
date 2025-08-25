@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Events - YRC</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Youth Red Cross - Manage Events</h1>
+    <nav>
+      <a href="admin-dashboard.html">Dashboard</a>
+      <a href="manage-events.html" class="active">Manage Events</a>
+      <a href="manage-volunteers.html">Manage Volunteers</a>
+      <a href="index.html">Logout</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Event Management</h2>
+    <section class="form-section">
+      <h3>Create New Event</h3>
+      <form id="eventForm">
+        <label for="eventName">Event Name:</label>
+        <input type="text" id="eventName" name="eventName" required>
+
+        <label for="eventDate">Date:</label>
+        <input type="date" id="eventDate" name="eventDate" required>
+
+        <label for="eventDescription">Description:</label>
+        <textarea id="eventDescription" name="eventDescription" rows="4" required></textarea>
+
+        <button type="submit">Create Event</button>
+      </form>
+    </section>
+
+    <section class="event-list">
+      <h3>Existing Events</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Event Name</th>
+            <th>Date</th>
+            <th>Description</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="eventTable">
+          <tr>
+            <td>Blood Donation Camp</td>
+            <td>2025-09-05</td>
+            <td>Organized at college auditorium.</td>
+            <td><button>Delete</button></td>
+          </tr>
+          <tr>
+            <td>First Aid Training</td>
+            <td>2025-09-15</td>
+            <td>Training session for volunteers.</td>
+            <td><button>Delete</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
